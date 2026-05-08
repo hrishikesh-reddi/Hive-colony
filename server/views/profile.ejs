@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= user.displayName %> (@<%= user.username %>) — Hive</title>
+  <meta name="description" content="<%= user.bio || 'Hive social profile for ' + user.displayName %>">
+  <!-- Open Graph for link previews -->
+  <meta property="og:title" content="<%= user.displayName %> on Hive" />
+  <meta property="og:description" content="<%= user.bio %>" />
+  <meta property="og:image" content="<%= user.avatar %>" />
+  <meta property="og:type" content="profile" />
+
+  <style>
+    :root {
+      --bg: #050505;
+      --card: #0f0f0f;
+      --border: rgba(255,255,255,0.08);
+      --amber: #f59e0b;
+      --text: #e2e8f0;
+      --muted: #64748b;
+      --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--text); font-family: var(--font); min-height: 100vh; }
+
+    header {
+      background: rgba(5,5,5,0.8);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 10;
+      padding: 1rem 1.5rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .logo { display: flex; align-items: center; gap: 0.5rem; text-decoration: none; }
+    .logo-icon { background: linear-gradient(135deg, #f59e0b, #ea580c); border-radius: 8px; padding: 6px; }
+    .logo-text { font-size: 1.25rem; font-weight: 800; color: white; letter-spacing: 0.1em; }
+    .login-btn {
+      background: var(--amber); color: #000; font-weight: 700; border: none;
+      padding: 0.5rem 1.25rem; border-radius: 999px; cursor: pointer;
+      text-decoration: none; font-size: 0.875rem;
+    }
+    .login-btn:hover { background: #fbbf24; }
+
+    .container { max-width: 720px; margin: 0 auto; padding: 1.5rem 1rem; }
+
+    .cover {
+      height: 200px; width: 100%; border-radius: 16px; overflow: hidden;
+      background: linear-gradient(135deg, #1a1a2e, #16213e);
+      margin-bottom: 0; position: relative;
+    }
+    .cover img { width: 100%; height: 100%; object-fit: cover; }
+
+    .profile-header {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 1.5rem;
+      margin-top: -3rem; position: relative; z-index: 1;
+    }
+    .avatar-wrap {
+      width: 88px; height: 88px; border-radius: 50%;
+      border: 3px solid var(--bg); overflow: hidden;
+      margin-bottom: 1rem; background: #222;
+    }
+    .avatar-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    h1 { font-size: 1.5rem; font-weight: 800; color: white; margin-bottom: 0.25rem; }
+    .username { color: var(--muted); font-size: 0.875rem; margin-bottom: 0.75rem; }
+    .bio { color: var(--text); font-size: 0.9375rem; line-height: 1.6; margin-bottom: 1rem; }
+
+    .stats { display: flex; gap: 2rem; margin-bottom: 1rem; }
+    .stat-item { text-align: center; }
+    .stat-value { font-size: 1.25rem; font-weight: 800; color: white; display: block; }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .meta { display: flex; flex-wrap: wrap; gap: 0.75rem; font-size: 0.8125rem; color: var(--muted); margin-bottom: 1rem; }
+    .meta a { color: var(--amber); text-decoration: none; }
+    .meta a:hover { text-decoration: underline; }
+
+    .cta-banner {
+      background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(234,88,12,0.1));
+      border: 1px solid rgba(245,158,11,0.2);
+      border-radius: 12px; padding: 1rem 1.25rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+      margin-bottom: 1.5rem; flex-wrap: wrap;
+    }
+    .cta-banner p { font-size: 0.875rem; color: var(--text); }
+    .cta-banner strong { color: white; }
+
+    h2 { font-size: 1rem; font-weight: 700; color: white; margin-bottom: 1rem; text-transform: uppercase; letter-spacing: 0.05em; }
+
+    .post-list { display: flex; flex-direction: column; gap: 0.75rem; }
+    .post-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1rem 1.25rem;
+    }
+    .post-card p { font-size: 0.9375rem; color: var(--text); line-height: 1.6; margin-bottom: 0.75rem; }
+    .post-card img { width: 100%; border-radius: 8px; margin-bottom: 0.75rem; object-fit: cover; max-height: 400px; }
+    .post-meta { font-size: 0.75rem; color: var(--muted); display: flex; gap: 1rem; }
+    .post-meta span { display: flex; align-items: center; gap: 0.25rem; }
+
+    .empty { text-align: center; padding: 3rem; color: var(--muted); }
+    footer {
+      text-align: center; padding: 2rem; color: var(--muted); font-size: 0.8125rem;
+      border-top: 1px solid var(--border); margin-top: 3rem;
+    }
+    footer a { color: var(--amber); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <a href="/" class="logo">
+      <div class="logo-icon">
+        <svg width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="black" stroke-width="2">
+          <polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5"/>
+        </svg>
+      </div>
+      <span class="logo-text">HIVE</span>
+    </a>
+    <a href="/login" class="login-btn">Sign In</a>
+  </header>
+
+  <div class="container">
+    <!-- Cover -->
+    <div class="cover">
+      <% if (user.coverImage) { %>
+        <img src="<%= user.coverImage %>" alt="Cover photo" />
+      <% } %>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="profile-header">
+      <div class="avatar-wrap">
+        <img src="<%= user.avatar %>" alt="<%= user.displayName %>'s avatar" />
+      </div>
+
+      <h1><%= user.displayName %></h1>
+      <p class="username">@<%= user.username %></p>
+
+      <% if (user.bio) { %><p class="bio"><%= user.bio %></p><% } %>
+
+      <div class="meta">
+        <% if (user.location) { %>
+          <span>📍 <%= user.location %></span>
+        <% } %>
+        <% if (user.website) { %>
+          <span>🔗 <a href="<%= user.website %>" target="_blank" rel="noopener noreferrer"><%= user.website %></a></span>
+        <% } %>
+        <span>🗓 Joined <%= new Date(user.createdAt).toLocaleDateString('en-US', { month: 'long', year: 'numeric' }) %></span>
+      </div>
+
+      <div class="stats">
+        <div class="stat-item">
+          <span class="stat-value"><%= user.stats.posts %></span>
+          <span class="stat-label">Posts</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value"><%= user.stats.followers %></span>
+          <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-value"><%= user.stats.following %></span>
+          <span class="stat-label">Following</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA Banner -->
+    <div class="cta-banner" style="margin-top: 1rem;">
+      <p>Want to follow <strong>@<%= user.username %></strong> and see their full feed?</p>
+      <a href="/login" class="login-btn">Join Hive →</a>
+    </div>
+
+    <!-- Recent Posts -->
+    <h2>Recent Posts</h2>
+    <div class="post-list">
+      <% if (posts.length === 0) { %>
+        <div class="empty"><p>No posts yet.</p></div>
+      <% } else { %>
+        <% posts.forEach(function(post) { %>
+          <div class="post-card">
+            <p><%= post.content %></p>
+            <% if (post.media && post.media.length > 0) { %>
+              <img src="<%= post.media[0] %>" alt="Post image" loading="lazy" />
+            <% } %>
+            <div class="post-meta">
+              <span>❤️ <%= post.likeCount %></span>
+              <span>💬 <%= post.commentCount %></span>
+              <span>🕐 <%= new Date(post.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) %></span>
+            </div>
+          </div>
+        <% }); %>
+      <% } %>
+    </div>
+  </div>
+
+  <footer>
+    <p>Public profile · <a href="/">Join Hive</a> to see more and interact with posts</p>
+    <p style="margin-top: 0.5rem; opacity: 0.5;">Hive Social — Built with Node.js, Express, MongoDB, React</p>
+  </footer>
+</body>
+</html>

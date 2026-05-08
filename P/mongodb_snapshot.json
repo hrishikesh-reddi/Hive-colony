@@ -1,0 +1,44 @@
+{
+  "database": "hive_social_db",
+  "collections": {
+    "users": [
+      {
+        "_id": "ObjectId('65d1a2b3c4e5f6a7b8c9d0e1')",
+        "username": "alex_dev",
+        "displayName": "Alex Developer",
+        "email": "alex@example.com",
+        "passwordHash": "$2b$10$EixZaYVK1fsbw1ZfbX3OXePaWxn96p36WQoeG6Lruj3vjIQG8.xS.",
+        "bio": "Building the future of social media.",
+        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=alex",
+        "followersCount": 142,
+        "followingCount": 89,
+        "createdAt": "2024-03-10T14:32:00.000Z"
+      },
+      {
+        "_id": "ObjectId('65d1a2b3c4e5f6a7b8c9d0e2')",
+        "username": "sarah_design",
+        "displayName": "Sarah UI/UX",
+        "email": "sarah@example.com",
+        "passwordHash": "$2b$10$T8ZzH9Y.4J9.3/7wH9Z.8eY/8eY/8eY/8eY/8eY/8eY/8eY/8eY/8",
+        "bio": "Design system enthusiast.",
+        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=sarah",
+        "followersCount": 256,
+        "followingCount": 45,
+        "createdAt": "2024-03-11T09:15:00.000Z"
+      }
+    ],
+    "posts": [
+      {
+        "_id": "ObjectId('77f2b3c4d5e6f7a8b9c0d1e2')",
+        "author": "ObjectId('65d1a2b3c4e5f6a7b8c9d0e1')",
+        "content": "Just launched the new Hive redesign! What do you guys think?",
+        "media": ["https://images.unsplash.com/photo-1498050108023-c5249f4df085"],
+        "likes": [
+          "ObjectId('65d1a2b3c4e5f6a7b8c9d0e2')"
+        ],
+        "comments": [],
+        "createdAt": "2024-05-07T10:00:00.000Z"
+      }
+    ]
+  }
+}
